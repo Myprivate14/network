@@ -1,5 +1,5 @@
 /* Sanjay Kumar — new-interface portfolio renderer
-   All content comes verbatim from assets/js/data.js (exported from the GitHub repo). */
+   All content comes verbatim from src/js/data.js (exported from the GitHub repo). */
 (() => {
   'use strict';
   const P = window.PORTFOLIO;
