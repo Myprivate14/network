@@ -1449,7 +1449,6 @@ window.PORTFOLIO = {
         "Wireshark",
         "GNS3"
       ],
-      "emoji": "logo:images/tech/wireshark.svg",
       "objective": "Understand how ARP resolves MAC addresses and how ICMP (ping) behaves across same-network and cross-network communication, using packet-level analysis.",
       "outcome": "Gained deep understanding of Layer 2/3 address resolution, gateway behavior, and how to diagnose connectivity issues through packet captures.",
       "points": [
@@ -1469,7 +1468,6 @@ window.PORTFOLIO = {
         "Nmap",
         "Lab VMs"
       ],
-      "emoji": "logo:images/tech/nmap.svg",
       "objective": "Perform host discovery and basic port scanning against lab targets with Nmap.",
       "outcome": "Discovered live hosts and identified open ports with Nmap against the lab targets.",
       "points": [
@@ -1489,7 +1487,6 @@ window.PORTFOLIO = {
         "Windows",
         "Event Viewer"
       ],
-      "emoji": "logo:images/tech/windows.svg",
       "objective": "Monitor Windows activity with Event Viewer and Sysmon, and review key security events.",
       "outcome": "Collected and analysed Windows event and Sysmon logs, including the key sign-in events 4624 and 4625.",
       "points": [
@@ -1508,7 +1505,6 @@ window.PORTFOLIO = {
         "Splunk",
         "Sysmon"
       ],
-      "emoji": "logo:images/tech/splunk.svg",
       "objective": "Ingest, index, and analyze security logs from multiple sources using Splunk. Build queries and dashboards for real-time security monitoring and threat detection.",
       "outcome": "Built functional Splunk dashboards for security monitoring, capable of detecting brute-force attacks, anomalous logins, and correlating events across log sources.",
       "points": [
@@ -1772,25 +1768,4 @@ window.PORTFOLIO = {
     "Linux": "🐧",
     "RHEL fundamentals": "🐧"
   },
-  "maskedLogos": {
-    "Wireshark": "images/tech/wireshark.svg",
-    "Python": "images/tech/python.svg",
-    "Cisco IOS": "images/tech/cisco.svg",
-    "Cisco Packet Tracer": "images/tech/cisco.svg",
-    "Splunk": "images/tech/splunk.svg",
-    "Ansible": "images/tech/ansible.svg",
-    "TensorFlow": "images/tech/tensorflow.svg",
-    "Keras": "images/tech/keras.svg",
-    "Git": "images/tech/git.svg",
-    "Google Colab": "images/tech/googlecolab.svg",
-    "AWS": "images/tech/amazonwebservices.svg",
-    "VPC": "images/tech/amazonwebservices.svg",
-    "Windows": "images/tech/windows.svg",
-    "Sysmon": "images/tech/windows.svg",
-    "Windows Event Viewer": "images/tech/windows.svg"
-  },
-  "imageLogos": {
-    "Nmap": "images/tech/nmap.svg",
-    "Zabbix": "images/tech/zabbix.svg"
-  }
 };
