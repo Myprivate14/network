@@ -1,0 +1,9 @@
+# Local secrets / credentials — never commit
+.env
+*.pem
+*.key
+.gh_token
+.git-credentials
+.netrc
+.DS_Store
+Thumbs.db
