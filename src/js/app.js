@@ -3,6 +3,7 @@
 (() => {
   'use strict';
   const P = window.PORTFOLIO;
+  const RESUME_URL = 'https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view?usp=drive_link';
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -12,12 +13,12 @@
   const NAV = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
-    { id: 'journey', label: 'Journey' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'labs', label: 'Labs' },
     { id: 'research', label: 'Research' },
     { id: 'experience', label: 'Experience' },
+    { id: 'certifications', label: 'Certifications' },
     { id: 'contact', label: 'Contact' }
   ];
 
@@ -212,21 +213,16 @@
         <text x="190" y="212" text-anchor="middle" fill="#ffffff" font-size="84" font-weight="800"
               letter-spacing="1" style="paint-order:stroke;stroke:rgba(3,18,32,.72);stroke-width:5px">SK</text>
       </svg>
-      <span class="badge-open"><span class="dot"></span> Open to Opportunities</span>
-      <h1>${esc(p.name)}</h1>
-      <p class="hero-role"><span id="typed">Network Engineer</span><span class="caret" aria-hidden="true"></span></p>
-      <p class="hero-blurb">B.Tech CSE graduate with hands-on expertise in enterprise networking, routing protocols, and cybersecurity — building secure, scalable network infrastructures.</p>
-      <p class="hero-location">📍 India · ${esc(p.location)}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">View My Work</a>
-        <a class="btn btn-outline" href="#contact">Get in Touch</a>
+      <div class="hero-content">
+        <p class="hero-hello">Hello, this is</p>
+        <div class="hero-name-box"><h1>${esc(p.name)}</h1></div>
+        <p class="hero-role"><span id="typed">Network Engineer</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">My Projects <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="${RESUME_URL}" target="_blank" rel="noopener noreferrer">${certIcon('download', 15)} Resume</a>
+          <a class="btn btn-outline" href="#contact">Contact Me</a>
+        </div>
       </div>
-      <div class="hero-stats" aria-label="Highlights">
-        <div class="hero-stat"><strong>6+</strong><span>Certifications</span></div>
-        <div class="hero-stat"><strong>1+</strong><span>Years Practice</span></div>
-        <div class="hero-stat"><strong>10+</strong><span>Hands-on Labs</span></div>
-      </div>
-      <div class="scroll-cue">SCROLL<span class="arrow">↓</span></div>
     </section>`;
   }
 
@@ -610,7 +606,7 @@
             </span>
             <span class="contact-card-action">Connect ${certIcon('arrow-up-right', 14)}</span>
           </a>
-          <a class="contact-download" href="https://drive.google.com/file/d/1HjS7RgU5bsmbgRA_WjlezK-vCQRtqi5F/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <a class="contact-download" href="${RESUME_URL}" target="_blank" rel="noopener noreferrer">
             ${certIcon('file-text', 18)}<span>Download Resume PDF</span>${certIcon('download', 18)}
           </a>
         </div>
@@ -961,16 +957,17 @@
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w, h, dots, raf = 0;
+    const LINK = 240; // max distance for a connection line
     const init = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      const n = Math.min(Math.floor((w * h) / 14000), 120);
+      const n = Math.min(Math.max(Math.floor((w * h) / 45000), 28), 70);
       dots = Array.from({ length: n }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        r: Math.random() * 1.2 + 0.45,
-        vx: (Math.random() - 0.5) * 0.18, vy: (Math.random() - 0.5) * 0.18,
-        a: Math.random() * 0.42 + 0.12,
-        hue: Math.random() > 0.7 ? '167, 139, 250' : '96, 165, 250'
+        r: Math.random() * 1.1 + 0.6,
+        hub: Math.random() < 0.16, // a few nodes glow brighter, like routers
+        vx: (Math.random() - 0.5) * 0.14, vy: (Math.random() - 0.5) * 0.14,
+        a: Math.random() * 0.5 + 0.25
       }));
     };
     const draw = (move) => {
@@ -983,15 +980,21 @@
       for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
         const a = dots[i], b = dots[j], dx = a.x - b.x, dy = a.y - b.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130) {
+        if (dist < LINK) {
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(124, 124, 255, ${0.075 * (1 - dist / 130)})`;
-          ctx.lineWidth = 0.6; ctx.stroke();
+          ctx.strokeStyle = `rgba(125, 211, 252, ${0.06 + 0.15 * (1 - dist / LINK)})`;
+          ctx.lineWidth = 0.55; ctx.stroke();
         }
       }
       dots.forEach((d) => {
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${d.hue}, ${d.a})`; ctx.fill();
+        const r = d.hub ? d.r + 1.5 : d.r;
+        if (d.hub) {
+          ctx.beginPath(); ctx.arc(d.x, d.y, r + 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(34, 211, 238, .12)'; ctx.fill(); // soft glow
+        }
+        ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = d.hub ? 'rgba(103, 232, 249, .95)' : `rgba(186, 230, 253, ${d.a})`;
+        ctx.fill();
       });
     };
     const loop = () => { draw(true); raf = requestAnimationFrame(loop); };
@@ -1005,8 +1008,8 @@
   }
 
   /* ------------------------------- Init -------------------------------- */
+  renderPage(); // sections must exist before renderNav() wires the scrollspy
   renderNav();
-  renderPage();
   bindModal();
   typewriter();
   starfield();

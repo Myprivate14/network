@@ -49,7 +49,7 @@ window.PORTFOLIO = {
       "label": "Skills"
     },
     {
-      "id": "networking-projects",
+      "id": "projects",
       "label": "Projects"
     },
     {
@@ -61,7 +61,7 @@ window.PORTFOLIO = {
       "label": "Research"
     },
     {
-      "id": "training",
+      "id": "experience",
       "label": "Experience"
     },
     {
