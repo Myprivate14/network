@@ -190,29 +190,6 @@
     const p = P.profile;
     return `
     <section id="home" class="hero">
-      <svg class="hero-corner-tear" viewBox="0 0 527 451" aria-hidden="true">
-        <defs>
-          <clipPath id="heroTearClip">
-            <path d="M0 0 H527 L440 58 L430 100 L345 140 L328 180 L275 210 L228 278 L135 310 L128 350 L18 440 L0 451 Z"/>
-          </clipPath>
-          <linearGradient id="heroTearFade" x1="0.55" y1="0" x2="0.78" y2="0">
-            <stop offset="0" stop-color="#061a2a" stop-opacity="0"/>
-            <stop offset="1" stop-color="#061a2a" stop-opacity="1"/>
-          </linearGradient>
-          <filter id="heroTearShadow" x="-25%" y="-25%" width="150%" height="150%">
-            <feDropShadow dx="3" dy="3" stdDeviation="3" flood-color="#000814" flood-opacity=".75"/>
-          </filter>
-        </defs>
-        <g clip-path="url(#heroTearClip)">
-          <rect width="527" height="451" fill="#061a2a"/>
-          <image href="assets/images/hero-shield.jpg" x="-35" y="-54" width="470" height="452" preserveAspectRatio="none"/>
-          <rect width="527" height="451" fill="url(#heroTearFade)"/>
-        </g>
-        <path d="M527 4 L440 58 L430 100 L345 140 L328 180 L275 210 L228 278 L135 310 L128 350 L18 440 L0 451"
-              fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="miter" filter="url(#heroTearShadow)"/>
-        <text x="190" y="212" text-anchor="middle" fill="#ffffff" font-size="84" font-weight="800"
-              letter-spacing="1" style="paint-order:stroke;stroke:rgba(3,18,32,.72);stroke-width:5px">SK</text>
-      </svg>
       <div class="hero-content">
         <p class="hero-hello">Hello, this is</p>
         <div class="hero-name-box"><h1>${esc(p.name)}</h1></div>
@@ -957,11 +934,11 @@
     const ctx = canvas.getContext('2d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w, h, dots, raf = 0;
-    const LINK = 240; // max distance for a connection line
+    const LINK = 340; // max distance for a connection line
     const init = () => {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      const n = Math.min(Math.max(Math.floor((w * h) / 45000), 28), 70);
+      const n = Math.min(Math.max(Math.floor((w * h) / 52000), 24), 60);
       dots = Array.from({ length: n }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         r: Math.random() * 1.1 + 0.6,
@@ -982,15 +959,15 @@
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < LINK) {
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(125, 211, 252, ${0.06 + 0.15 * (1 - dist / LINK)})`;
+          ctx.strokeStyle = `rgba(125, 211, 252, ${0.08 + 0.18 * (1 - dist / LINK)})`;
           ctx.lineWidth = 0.55; ctx.stroke();
         }
       }
       dots.forEach((d) => {
         const r = d.hub ? d.r + 1.5 : d.r;
         if (d.hub) {
-          ctx.beginPath(); ctx.arc(d.x, d.y, r + 3.5, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(34, 211, 238, .12)'; ctx.fill(); // soft glow
+          ctx.beginPath(); ctx.arc(d.x, d.y, r + 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(34, 211, 238, .18)'; ctx.fill(); // soft glow
         }
         ctx.beginPath(); ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
         ctx.fillStyle = d.hub ? 'rgba(103, 232, 249, .95)' : `rgba(186, 230, 253, ${d.a})`;

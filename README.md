@@ -66,7 +66,7 @@ personal documents never touch git (they live on Google Drive and open via links
 │       └── app.js              # rendering, navigation, modals, tabs, clipboard
 │
 ├── public/assets/images/       # runtime images, served verbatim
-│   ├── preview.png · favicon.svg · hero-shield.jpg
+│   ├── preview.png · favicon.svg
 │   ├── cert-logos/             # 10 official issuer logos
 │   └── security-projects/      # sp-01 + sp-02 gallery artwork (12 SVGs)
 │

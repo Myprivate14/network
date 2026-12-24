@@ -149,14 +149,10 @@ main, .footer, .nav-wrap { position: relative; z-index: 1; }
 .hero-hello { margin: 0 0 16px; color: #96a3c2; font-size: 15px; letter-spacing: .02em; }
 .hero-name-box {
   display: inline-block; padding: 8px 30px 12px;
-  border: 1.5px solid rgba(255, 255, 255, .25); border-radius: 24px;
-  box-shadow: 0 0 46px rgba(56, 189, 248, .07), inset 0 0 24px rgba(56, 189, 248, .04);
+  border: 1.5px solid rgba(255, 255, 255, .25); border-radius: 999px;
+  box-shadow: 0 0 64px rgba(56, 189, 248, .12), inset 0 0 24px rgba(56, 189, 248, .05);
 }
 .hero-name-box h1 { margin: 0; }
-.hero-corner-tear {
-  position: absolute; top: 0; left: 0; z-index: 2;
-  width: 252px; height: auto; pointer-events: none;
-}
 .hero h1 {
   font-size: clamp(46px, 7.4vw, 82px); font-weight: 800;
   letter-spacing: -.055em; line-height: 1.1;
@@ -851,7 +847,6 @@ main, .footer, .nav-wrap { position: relative; z-index: 1; }
   .nav-burger { display: flex; }
   .nav-pill { padding: 6px 8px; }
   .hero { padding-top: 130px; min-height: 92vh; }
-  .hero-corner-tear { width: 116px; }
   .section { padding: 72px 0; }
   .cards-grid, .skills-grid, .cred-grid { grid-template-columns: 1fr; }
   .cred-header .cred-title-main { font-size: 23px; }
